@@ -1,9 +1,9 @@
 ---
-site_name: GOC-Base-Repo-Template
-site_description: Lipford-Dutch reusable repository kickoff template.
-site_url: https://lipford-dutch.github.io/GOC-Base-Repo-Template/
-repo_url: https://github.com/Lipford-Dutch/GOC-Base-Repo-Template
-repo_name: Lipford-Dutch/GOC-Base-Repo-Template
+site_name: f5-automation-platform
+site_description: POC for an F5 LTM zero-touch upgrade strategy — architecture, operational baselines, and governance.
+site_url: https://lipford-dutch.github.io/f5-automation-platform/docs/
+repo_url: https://github.com/Lipford-Dutch/f5-automation-platform
+repo_name: Lipford-Dutch/f5-automation-platform
 theme:
   name: material
   features:

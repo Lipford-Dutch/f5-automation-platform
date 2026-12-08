@@ -4,9 +4,9 @@ POC for an F5 LTM upgrade strategy, with the end goal of zero-touch upgrades.
 
 This repository was created from
 [GOC-Base-Repo-Template](https://github.com/Lipford-Dutch/GOC-Base-Repo-Template)
-and so far holds the template baseline (docs, templates, CI and governance
-files) plus a Jekyll GitHub Pages deployment workflow. Platform code has not
-landed here yet.
+and holds the template baseline (docs, templates, CI and governance files) plus
+the public [platform landing page](https://lipford-dutch.github.io/f5-automation-platform/)
+and documentation site. Platform code has not landed here yet.
 
 ## Related F5 work in the org
 
@@ -21,9 +21,10 @@ landed here yet.
 
 | Path | Contents |
 | --- | --- |
-| `docs/` | Template docs: standards, CI/CD, security, operations, release governance |
+| `landing/` | Static landing page published at the GitHub Pages site root (`/`) |
+| `docs/` | MkDocs Material docs published at `/docs/`: standards, CI/CD, security, operations, release governance |
 | `templates/` | ADR, runbook, release checklist, repo kickoff, operational readiness and security exception templates |
-| `.github/` | Issue and PR templates, Dependabot, CI and the Pages workflow |
+| `.github/` | Issue and PR templates, Dependabot, CI and the unified Pages workflow |
 
 ## Next steps
 
