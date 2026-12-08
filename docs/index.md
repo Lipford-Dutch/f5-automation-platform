@@ -1,28 +1,30 @@
-# GOC-Base-Repo-Template
+# f5-automation-platform
 
-This documentation defines the reusable kickoff baseline for new Lipford-Dutch
-repositories.
+Documentation for the **F5 LTM zero-touch upgrade strategy** proof of concept.
 
-Use it when starting a project that needs:
+Return to the [platform overview landing page](https://lipford-dutch.github.io/f5-automation-platform/)
+or explore the related live portals in the Lipford-Dutch F5 automation suite:
+
+- [f5-staging-precheck](https://lipford-dutch.github.io/f5-staging-precheck/) — read-only pre-upgrade readiness checks and GO/NO-GO verdicts
+- [f5-upgrade](https://lipford-dutch.github.io/f5-upgrade-site/) — resumable, HA-safe TMOS firmware upgrade automation
+
+## What Lives Here
+
+This documentation site publishes the engineering standards, security and CI/CD
+baselines, operational readiness guidance, and triage playbooks inherited from
+`GOC-Base-Repo-Template` as the foundation for platform automation code.
+
+Use these guides to maintain:
 
 - clear ownership and repository governance
-- secure GitHub Actions defaults
-- documentation and Pages publishing
+- secure GitHub Actions and secret-handling defaults
+- documentation and GitHub Pages publishing
 - issue and pull request triage standards
-- release and operational readiness guidance
+- release and operational readiness checklists
 
 ## First Action
 
-Start with the [kickoff checklist](kickoff-checklist.md). It turns a blank
-repository into a reviewed, documented, and automation-ready project.
-
-## Brand Asset
-
-Use `docs/assets/social-preview.png` as the base GitHub Social Preview image
-for this repository or as a starter asset for child repositories.
-
-## Design Intent
-
-The template is meant to be copied forward, not admired. Delete what does not
-apply, fill in ownership, and keep all project-specific decisions in the child
-repository.
+Start with the [kickoff checklist](kickoff-checklist.md) and review the
+[operations baseline](operations-baseline.md) and
+[security baseline](security-baseline.md) before introducing new platform
+modules or orchestration workflows.

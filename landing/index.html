@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>f5-automation-platform · F5 LTM Zero-Touch Upgrade Strategy</title>
+  <meta name="description" content="POC for an F5 BIG-IP LTM zero-touch upgrade strategy — unifying pre-upgrade readiness checks, HA-safe TMOS execution, and operational governance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ░░ NAV ░░ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="f5-automation-platform home">
+      <span class="brand-mark">f5</span><span class="brand-name">automation&nbsp;platform</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#strategy">Baseline</a>
+      <a href="docs/">Docs</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+        <span class="theme-icon" aria-hidden="true">☀</span>
+      </button>
+      <a class="nav-cta" href="https://github.com/Lipford-Dutch/f5-automation-platform" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ░░ HERO ░░ -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          F5 LTM Upgrade Strategy &middot; Proof of Concept
+        </div>
+        <h1 class="hero-title">
+          One zero-touch upgrade platform,<br />
+          <span class="grad">from pre-flight to sign-off.</span>
+        </h1>
+        <p class="hero-sub">
+          The strategy, governance, and operational foundation uniting Lipford-Dutch&rsquo;s F5&nbsp;BIG-IP
+          automation tooling&mdash;pairing read-only pre-upgrade validation with resumable, HA-safe TMOS
+          execution under a single repeatable model.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="docs/">Explore Documentation</a>
+          <a class="btn btn-ghost" href="#ecosystem">View F5 Ecosystem</a>
+          <a class="btn btn-ghost" href="https://github.com/Lipford-Dutch/f5-automation-platform" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>3-Stage</strong>
+            <span>End-to-End Lifecycle</span>
+          </div>
+          <div>
+            <strong>GO / NO-GO</strong>
+            <span>Read-Only Pre-Flight Gate</span>
+          </div>
+          <div>
+            <strong>HA-Safe</strong>
+            <span>Standby-First Execution</span>
+          </div>
+          <div>
+            <strong>Zero-Touch</strong>
+            <span>Target Operating Model</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ ECOSYSTEM ░░ -->
+    <section class="section" id="ecosystem">
+      <div class="section-head reveal">
+        <span class="eyebrow">F5 Automation Suite</span>
+        <h2>Built as focused, composable building blocks</h2>
+        <p>Each stage of an F5 BIG-IP upgrade has a dedicated repository and live portal, anchored by this platform baseline.</p>
+      </div>
+      <div class="eco-grid">
+        <article class="eco-card reveal">
+          <div class="eco-top">
+            <span class="eco-step">01 &middot; Pre-Flight</span>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <h3>f5-staging-precheck</h3>
+          <p>
+            Read-only pre-upgrade and change-window readiness validation over parallel SSH
+            (<code>check_multi</code>) and iControl REST (<code>bigip-precheck</code>). Produces an
+            auditable <strong>GO&nbsp;/&nbsp;NO-GO</strong> verdict with redacted evidence before the window opens.
+          </p>
+          <div class="eco-tags">
+            <span>Python</span>
+            <span>Bash</span>
+            <span>Read-Only</span>
+            <span>LTM &amp; GTM</span>
+          </div>
+          <div class="eco-links">
+            <a class="link-primary" href="https://lipford-dutch.github.io/f5-staging-precheck/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a class="link-muted" href="https://github.com/Lipford-Dutch/f5-staging-precheck" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="eco-card reveal">
+          <div class="eco-top">
+            <span class="eco-step">02 &middot; Execution</span>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <h3>f5-upgrade</h3>
+          <p>
+            Zero-touch, resumable, HA-safe TMOS firmware upgrade automation. A hardened Python library
+            driven by idempotent Ansible roles upgrades standby nodes first, polls multi-reboot recovery,
+            and guards active traffic.
+          </p>
+          <div class="eco-tags">
+            <span>Python</span>
+            <span>Ansible</span>
+            <span>Standby-First</span>
+            <span>Resumable</span>
+          </div>
+          <div class="eco-links">
+            <a class="link-primary" href="https://lipford-dutch.github.io/f5-upgrade-site/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a class="link-muted" href="https://github.com/Lipford-Dutch/f5-upgrade-site" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="eco-card eco-card-featured reveal">
+          <div class="eco-top">
+            <span class="eco-step">03 &middot; Platform Hub</span>
+            <span class="badge badge-poc">POC Baseline</span>
+          </div>
+          <h3>f5-automation-platform</h3>
+          <p>
+            The unifying LTM upgrade strategy repository&mdash;hosting operational readiness baselines,
+            architecture decision records (ADRs), runbooks, CI/CD &amp; security guardrails, and the roadmap
+            toward end-to-end zero-touch upgrades.
+          </p>
+          <div class="eco-tags">
+            <span>Strategy</span>
+            <span>ADRs</span>
+            <span>Runbooks</span>
+            <span>Governance</span>
+          </div>
+          <div class="eco-links">
+            <a class="link-primary" href="docs/">Read Docs &rarr;</a>
+            <a class="link-muted" href="https://github.com/Lipford-Dutch/f5-automation-platform/tree/main/templates" target="_blank" rel="noopener">Templates ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ░░ PIPELINE ARCHITECTURE ░░ -->
+    <section class="section section-alt" id="pipeline">
+      <div class="section-head reveal">
+        <span class="eyebrow">Target Architecture</span>
+        <h2>Three gates to unattended BIG-IP upgrades</h2>
+        <p>Nothing executes until pre-flight proves readiness, and nothing closes until post-change evidence is captured.</p>
+      </div>
+      <div class="arch reveal">
+        <div class="arch-layer">
+          <div class="arch-meta">
+            <span class="arch-tag">Stage 01 &middot; Pre-Flight Gate</span>
+            <span class="arch-gate gate-go">Output: GO / NO-GO</span>
+          </div>
+          <div class="arch-nodes">
+            <div class="node">License &amp; Service-Check</div>
+            <div class="node">Boot Volume Headroom</div>
+            <div class="node">HA Config-Sync State</div>
+            <div class="node">LTM / GTM Baseline Snapshot</div>
+          </div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">&#9660; only proceeds on audited GO verdict</div>
+        <div class="arch-layer">
+          <div class="arch-meta">
+            <span class="arch-tag">Stage 02 &middot; HA-Safe Execution</span>
+            <span class="arch-gate gate-exec">Output: Verified TMOS</span>
+          </div>
+          <div class="arch-nodes">
+            <div class="node">Standby-First Sequencing</div>
+            <div class="node">Pure-Python SSH / SFTP</div>
+            <div class="node">Staged Reboot Polling</div>
+            <div class="node">Idempotent Ansible Roles</div>
+          </div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">&#9660; records change evidence &amp; closes window</div>
+        <div class="arch-layer">
+          <div class="arch-meta">
+            <span class="arch-tag">Stage 03 &middot; Governance &amp; Sign-Off</span>
+            <span class="arch-gate gate-gov">Output: Change Record</span>
+          </div>
+          <div class="arch-nodes">
+            <div class="node">Pre / Post Diff Evidence</div>
+            <div class="node">Runbooks &amp; Rollback Plan</div>
+            <div class="node">Release &amp; Security Gates</div>
+            <div class="node">Architecture Decision Log</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ BASELINE & ROADMAP ░░ -->
+    <section class="section" id="strategy">
+      <div class="section-head reveal">
+        <span class="eyebrow">Current State &amp; Roadmap</span>
+        <h2>What&rsquo;s in place today&mdash;and what lands next</h2>
+        <p>
+          Platform code has not landed in this repository yet. Today it establishes the engineering
+          standards, templates, and automated quality gates so future automation ships cleanly from day one.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-badge">Ready</div>
+          <h3>Operational &amp; Security Baselines</h3>
+          <p>Documented standards for repository governance, secret handling, CI/CD, release management, and incident triage.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-badge">Ready</div>
+          <h3>Reusable Engineering Templates</h3>
+          <p>Drop-in templates in <code>templates/</code> for ADRs, operational runbooks, release checklists, repo kickoff, and security exceptions.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-badge">Ready</div>
+          <h3>Automated CI &amp; Security Checks</h3>
+          <p>Pull requests are gated by <code>yamllint</code>, <code>pymarkdownlnt</code>, strict MkDocs builds, CodeQL, Dependency Review, and OSSF Scorecard.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-badge">Ready</div>
+          <h3>Unified Pages &amp; Docs Pipeline</h3>
+          <p>A single GitHub Actions deployment builds this overview hub at <code>/</code> alongside the searchable Material documentation site at <code>/docs/</code>.</p>
+        </article>
+        <article class="card card-next reveal">
+          <div class="card-badge card-badge-next">Next Step</div>
+          <h3>Platform Scope ADR</h3>
+          <p>Record the boundary between <code>f5-automation-platform</code> and <code>f5-bigip-upgrade</code> in <code>docs/decisions/</code> before landing orchestration code.</p>
+        </article>
+        <article class="card card-next reveal">
+          <div class="card-badge card-badge-next">Next Step</div>
+          <h3>End-to-End Orchestration</h3>
+          <p>Connect pre-check GO/NO-GO verdicts directly into unattended HA upgrade workflows with automated post-upgrade verification reports.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ░░ DOCUMENTATION HUB ░░ -->
+    <section class="section section-alt" id="docs">
+      <div class="section-head reveal">
+        <span class="eyebrow">Documentation Hub</span>
+        <h2>Standards, baselines, and playbooks</h2>
+        <p>Browse the full searchable documentation published alongside this landing page.</p>
+      </div>
+      <div class="doc-grid">
+        <a class="doc-card reveal" href="docs/kickoff-checklist/">
+          <h3>Kickoff Checklist</h3>
+          <p>Step-by-step intake checklist to take a repository from template to production-ready.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/standards/">
+          <h3>Repository Standards</h3>
+          <p>Conventions for structure, branching, reviews, and maintainability.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/security-baseline/">
+          <h3>Security Baseline</h3>
+          <p>Least-privilege tokens, dependency scanning, and exception handling.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/ci-cd-baseline/">
+          <h3>CI/CD Baseline</h3>
+          <p>Automated linting, strict docs validation, and deployment workflows.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/operations-baseline/">
+          <h3>Operations Baseline</h3>
+          <p>Operational readiness criteria, runbook requirements, and ownership.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/release-governance/">
+          <h3>Release Governance</h3>
+          <p>Versioning, changelogs, and change-window release checklists.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/triaging-chaos/">
+          <h3>Triaging Chaos</h3>
+          <p>Playbook for organizing issues, incidents, and incoming automation work.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+        <a class="doc-card reveal" href="docs/project-intake/">
+          <h3>Project Intake</h3>
+          <p>How new automation scope is proposed, scoped, and accepted.</p>
+          <span class="doc-go">Open doc &rarr;</span>
+        </a>
+      </div>
+      <div class="section-cta reveal">
+        <a class="btn btn-primary" href="docs/">Open Full Documentation Site &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">f5</span><span class="brand-name">automation&nbsp;platform</span>
+        </div>
+        <p class="footer-tag">POC &mdash; F5 LTM Upgrade Strategy toward zero-touch upgrades.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://lipford-dutch.github.io/f5-staging-precheck/" target="_blank" rel="noopener">f5-staging-precheck</a>
+        <a href="https://lipford-dutch.github.io/f5-upgrade-site/" target="_blank" rel="noopener">f5-upgrade</a>
+        <a href="docs/">Docs</a>
+        <a href="https://github.com/Lipford-Dutch/f5-automation-platform" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="footer-fine">
+      Lipford-Dutch &middot; Network reliability &amp; F5 automation engineering. Not affiliated with or endorsed by F5, Inc. &ldquo;BIG-IP&rdquo; and &ldquo;TMOS&rdquo; are trademarks of F5, Inc.
+    </p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

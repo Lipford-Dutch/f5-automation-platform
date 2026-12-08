@@ -1,5 +1,5 @@
 ---
-name: Publish Docs
+name: Publish Site
 
 on:
   push:
@@ -31,8 +31,11 @@ jobs:
       - name: Install docs dependencies
         run: python -m pip install -r requirements-docs.txt
 
-      - name: Build site
-        run: mkdocs build --strict
+      - name: Build unified Pages artifact
+        run: |
+          rm -rf site
+          mkdocs build --strict -d site/docs
+          cp -R landing/. site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
