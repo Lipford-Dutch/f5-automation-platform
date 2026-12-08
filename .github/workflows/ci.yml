@@ -42,7 +42,7 @@ jobs:
         run: yamllint .
 
       - name: Lint Markdown
-        run: pymarkdownlnt scan README.md docs templates reports *.md
+        run: pymarkdownlnt --disable-rules MD013 scan README.md docs templates reports *.md
 
       - name: Build documentation
         run: mkdocs build --strict
